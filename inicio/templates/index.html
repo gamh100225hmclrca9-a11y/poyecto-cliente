@@ -1,0 +1,409 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- ============ INICIO ============ -->
+<section class="hero" id="inicio">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <p class="hero-kicker">Diana G. Nail Studio</p>
+      <h1>Uñas con alma de joya, hechas a tu medida.</h1>
+      <p class="hero-lead">Cada uña es un pequeño lienzo. Aquí lo cuidamos, lo decoramos y lo dejamos brillar contigo.</p>
+      <p class="hero-desc">Diana G. es un estudio dedicado al cuidado y la decoración de uñas: manicure, pedicure, uñas acrílicas y de gel, diseños personalizados y productos para que mantengas tu estilo en casa.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#servicios">Ver servicios</a>
+        <a class="btn btn-ghost" href="#contacto" data-servicio="Manicure">Reservar mi cita</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="arch arch-hero">
+        <img src="{% static 'img/hero.svg' %}" alt="Ilustración de una mano con manicure en tonos rosa, mármol, cromado y piedras doradas" width="600" height="720">
+      </div>
+      <div class="hero-badge">
+        <span class="hero-badge-title">Lunes a sábado</span>
+        <span>10:00 a. m. a 7:00 p. m.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICIOS ============ -->
+<section class="section" id="servicios">
+  <div class="container">
+    <header class="section-head reveal">
+      <h2>Servicios</h2>
+      <span class="gold-rule" aria-hidden="true"></span>
+      <p>Del cuidado más sencillo al diseño más atrevido. Elige el servicio que va contigo.</p>
+    </header>
+
+    <div class="grid grid-services">
+      <article class="card card-service reveal">
+        <div class="arch arch-card"><img src="{% static 'img/srv-manicure.svg' %}" alt="Uñas con manicure en tonos nude y rosa" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Manicure</h3>
+          <ul class="list-gold">
+            <li>Manicure tradicional</li>
+            <li>Manicure con gel</li>
+            <li>Manicure francesa</li>
+            <li>Manicure con diseño</li>
+          </ul>
+          <a class="btn btn-small" href="#contacto" data-servicio="Manicure">Consultar</a>
+        </div>
+      </article>
+
+      <article class="card card-service reveal">
+        <div class="arch arch-card"><img src="{% static 'img/srv-artificiales.svg' %}" alt="Uñas artificiales largas con acabado francés y rosa" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Uñas artificiales</h3>
+          <ul class="list-gold">
+            <li>Uñas acrílicas</li>
+            <li>Uñas de gel</li>
+            <li>Uñas press-on</li>
+            <li>Extensión de uñas</li>
+          </ul>
+          <a class="btn btn-small" href="#contacto" data-servicio="Uñas artificiales">Consultar</a>
+        </div>
+      </article>
+
+      <article class="card card-service reveal">
+        <div class="arch arch-card"><img src="{% static 'img/srv-disenos.svg' %}" alt="Uñas con efecto cromado, mármol, glitter y piedras" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Diseños</h3>
+          <ul class="list-gold">
+            <li>Nail art</li>
+            <li>Efecto cromado</li>
+            <li>Efecto mármol</li>
+            <li>Decoración con piedras</li>
+            <li>Diseños personalizados</li>
+          </ul>
+          <a class="btn btn-small" href="#contacto" data-servicio="Diseños de uñas">Consultar</a>
+        </div>
+      </article>
+
+      <article class="card card-service reveal">
+        <div class="arch arch-card"><img src="{% static 'img/srv-pedicure.svg' %}" alt="Uñas de los pies con esmalte rosa y rojo" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Pedicure</h3>
+          <ul class="list-gold">
+            <li>Pedicure tradicional</li>
+            <li>Pedicure con gel</li>
+            <li>Pedicure spa</li>
+          </ul>
+          <a class="btn btn-small" href="#contacto" data-servicio="Pedicure">Consultar</a>
+        </div>
+      </article>
+
+      <article class="card card-service reveal">
+        <div class="arch arch-card"><img src="{% static 'img/srv-mantenimiento.svg' %}" alt="Uñas en mantenimiento con tonos suaves y un toque de mármol" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Mantenimiento</h3>
+          <ul class="list-gold">
+            <li>Relleno de acrílico</li>
+            <li>Cambio de diseño</li>
+            <li>Retiro de acrílico o gel</li>
+          </ul>
+          <a class="btn btn-small" href="#contacto" data-servicio="Mantenimiento">Consultar</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTOS ============ -->
+<section class="section section-cream" id="productos">
+  <div class="container">
+    <header class="section-head reveal">
+      <h2>Productos</h2>
+      <span class="gold-rule" aria-hidden="true"></span>
+      <p>Todo lo que necesitas para crear, decorar y cuidar tus uñas.</p>
+    </header>
+
+    <div class="grid grid-products">
+      <article class="card card-product reveal">
+        <div class="card-product-img"><img src="{% static 'img/prod-esmaltes.svg' %}" alt="Esmaltes en tonos rojo, rosa, lila y dorado" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Esmaltes</h3>
+          <ul class="chips">
+            <li>Esmaltes tradicionales</li>
+            <li>Gel semipermanente</li>
+            <li>Esmaltes con glitter</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card card-product reveal">
+        <div class="card-product-img"><img src="{% static 'img/prod-unas.svg' %}" alt="Uñas en tonos crema y perla, base para productos profesionales" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Productos para uñas</h3>
+          <ul class="chips">
+            <li>Gel constructor</li>
+            <li>Acrílico</li>
+            <li>Primer</li>
+            <li>Base coat</li>
+            <li>Top coat</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card card-product reveal">
+        <div class="card-product-img"><img src="{% static 'img/prod-decoraciones.svg' %}" alt="Uñas decoradas con piedras, glitter y perlas" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Decoraciones</h3>
+          <ul class="chips">
+            <li>Piedras y cristales</li>
+            <li>Stickers</li>
+            <li>Foils</li>
+            <li>Glitter</li>
+            <li>Perlas</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card card-product reveal">
+        <div class="card-product-img"><img src="{% static 'img/prod-cuidado.svg' %}" alt="Uñas naturales cuidadas con tonos perla y nude" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Cuidado de manos</h3>
+          <ul class="chips">
+            <li>Cremas hidratantes</li>
+            <li>Aceite para cutículas</li>
+            <li>Exfoliantes</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card card-product reveal">
+        <div class="card-product-img"><img src="{% static 'img/prod-accesorios.svg' %}" alt="Uñas press-on con acabado francés y rosa" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Accesorios</h3>
+          <ul class="chips">
+            <li>Limas</li>
+            <li>Pulidores</li>
+            <li>Uñas press-on</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VENTAS ============ -->
+<section class="section" id="ventas">
+  <div class="container">
+    <header class="section-head reveal">
+      <h2>Ventas</h2>
+      <span class="gold-rule" aria-hidden="true"></span>
+      <p>Lleva el estilo de Diana G. a casa. Pregunta por disponibilidad y precio.</p>
+    </header>
+
+    <div class="grid grid-sales">
+      <article class="card card-sale reveal">
+        <div class="card-sale-img"><img src="{% static 'img/ven-productos.svg' %}" alt="Productos para uñas" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Productos para uñas</h3>
+          <p>Esmaltes, geles, bases y decoraciones para tus propios diseños.</p>
+          <p class="price">Consultar precio</p>
+          <a class="btn btn-small" href="#contacto" data-servicio="Compra de productos">Consultar</a>
+        </div>
+      </article>
+
+      <article class="card card-sale reveal">
+        <div class="card-sale-img"><img src="{% static 'img/ven-presson.svg' %}" alt="Uñas press-on con distintos diseños" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Uñas press-on</h3>
+          <p>Diseños listos para poner, fáciles de usar y de quitar.</p>
+          <p class="price">Consultar precio</p>
+          <a class="btn btn-small" href="#contacto" data-servicio="Uñas press-on">Consultar</a>
+        </div>
+      </article>
+
+      <article class="card card-sale reveal">
+        <div class="card-sale-img"><img src="{% static 'img/ven-kit-manicure.svg' %}" alt="Kit de manicure" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Kits de manicure</h3>
+          <p>Lo esencial para una manicure completa sin salir de casa.</p>
+          <p class="price">Consultar precio</p>
+          <a class="btn btn-small" href="#contacto" data-servicio="Kit de manicure">Consultar</a>
+        </div>
+      </article>
+
+      <article class="card card-sale reveal">
+        <div class="card-sale-img"><img src="{% static 'img/ven-kit-pedicure.svg' %}" alt="Kit de pedicure" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Kits de pedicure</h3>
+          <p>Cuidado y color para tus pies, a tu propio ritmo.</p>
+          <p class="price">Consultar precio</p>
+          <a class="btn btn-small" href="#contacto" data-servicio="Kit de pedicure">Consultar</a>
+        </div>
+      </article>
+
+      <article class="card card-sale reveal">
+        <div class="card-sale-img"><img src="{% static 'img/srv-disenos.svg' %}" alt="Diseños personalizados de uñas" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Diseños personalizados</h3>
+          <p>Cuéntanos tu idea y la convertimos en un diseño único.</p>
+          <p class="price">Consultar precio</p>
+          <a class="btn btn-small" href="#contacto" data-servicio="Diseño personalizado">Consultar</a>
+        </div>
+      </article>
+
+      <article class="card card-sale reveal">
+        <div class="card-sale-img"><img src="{% static 'img/ven-paquetes.svg' %}" alt="Paquetes de servicios de uñas" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Paquetes de servicios</h3>
+          <p>Combina servicios y organiza tu cuidado en una sola visita.</p>
+          <p class="price">Consultar precio</p>
+          <a class="btn btn-small" href="#contacto" data-servicio="Paquete de servicios">Consultar</a>
+        </div>
+      </article>
+
+      <article class="card card-sale reveal">
+        <div class="card-sale-img"><img src="{% static 'img/ven-promos.svg' %}" alt="Promociones y descuentos en uñas" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Promociones y descuentos</h3>
+          <p>Ofertas en servicios y productos durante todo el año.</p>
+          <p class="price">Consultar precio</p>
+          <a class="btn btn-small" href="#promociones">Ver promociones</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROMOCIONES ============ -->
+<section class="section section-blush" id="promociones">
+  <div class="container">
+    <header class="section-head reveal">
+      <h2>Promociones</h2>
+      <span class="gold-rule" aria-hidden="true"></span>
+      <p>Pequeños detalles para consentirte más seguido.</p>
+    </header>
+
+    <div class="grid grid-promos">
+      <article class="promo reveal">
+        <h3>Paquetes de manicure y pedicure</h3>
+        <p>Manos y pies a juego en una sola cita.</p>
+        <a class="btn btn-primary btn-small" href="#contacto" data-servicio="Paquete de servicios">Consultar promoción</a>
+      </article>
+
+      <article class="promo reveal">
+        <h3>Descuentos de temporada</h3>
+        <p>Colores y diseños especiales con precio especial por tiempo limitado.</p>
+        <a class="btn btn-primary btn-small" href="#contacto" data-servicio="Promociones y descuentos">Consultar promoción</a>
+      </article>
+
+      <article class="promo reveal">
+        <h3>Clientes frecuentes</h3>
+        <p>Una forma de agradecerte por volver una y otra vez.</p>
+        <a class="btn btn-primary btn-small" href="#contacto" data-servicio="Promociones y descuentos">Consultar promoción</a>
+      </article>
+
+      <article class="promo reveal">
+        <h3>Kits especiales</h3>
+        <p>Combinaciones de productos para regalar o consentirte.</p>
+        <a class="btn btn-primary btn-small" href="#contacto" data-servicio="Compra de productos">Consultar promoción</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="section" id="contacto">
+  <div class="container">
+    <header class="section-head reveal">
+      <h2>Contacto</h2>
+      <span class="gold-rule" aria-hidden="true"></span>
+      <p>Escríbenos y reserva tu cita. Te responderemos lo antes posible.</p>
+    </header>
+
+    <div class="contact-grid">
+      <aside class="card contact-info reveal">
+        <h3>Diana G.</h3>
+        <dl>
+          <dt>Horario</dt>
+          <dd>Lunes a sábado, de 10:00 a. m. a 7:00 p. m.</dd>
+
+          <dt>Teléfono</dt>
+          <dd>{% if telefono %}<a href="tel:{{ telefono }}">{{ telefono }}</a>{% else %}Número por agregar{% endif %}</dd>
+
+          <dt>WhatsApp</dt>
+          <dd>{% if whatsapp %}<a href="https://wa.me/{{ whatsapp }}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>{% else %}Número por agregar{% endif %}</dd>
+
+          <dt>Ubicación</dt>
+          <dd>{% if ubicacion %}{{ ubicacion }}{% else %}Dirección por agregar{% endif %}</dd>
+        </dl>
+      </aside>
+
+      <div class="card contact-form-card reveal">
+        <h3>Solicita tu cita</h3>
+
+        {% if messages %}
+        <ul class="messages" role="status">
+          {% for message in messages %}
+          <li class="message message-{{ message.tags }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+
+        <form id="contact-form" class="form" method="post" action="{% url 'index' %}#contacto" novalidate>
+          {% csrf_token %}
+
+          <div class="field">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" autocomplete="name" required>
+            <p class="field-error" id="error-nombre" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="contacto-dato">Teléfono o correo</label>
+            <input type="text" id="contacto-dato" name="contacto" autocomplete="email" required>
+            <p class="field-error" id="error-contacto" role="alert"></p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="servicio">Servicio solicitado</label>
+              <select id="servicio" name="servicio" required>
+                <option value="">Elige una opción</option>
+                <optgroup label="Servicios">
+                  <option value="Manicure">Manicure</option>
+                  <option value="Uñas artificiales">Uñas artificiales</option>
+                  <option value="Diseños de uñas">Diseños de uñas</option>
+                  <option value="Pedicure">Pedicure</option>
+                  <option value="Mantenimiento">Mantenimiento</option>
+                </optgroup>
+                <optgroup label="Ventas y promociones">
+                  <option value="Compra de productos">Compra de productos</option>
+                  <option value="Uñas press-on">Uñas press-on</option>
+                  <option value="Kit de manicure">Kit de manicure</option>
+                  <option value="Kit de pedicure">Kit de pedicure</option>
+                  <option value="Diseño personalizado">Diseño personalizado</option>
+                  <option value="Paquete de servicios">Paquete de servicios</option>
+                  <option value="Promociones y descuentos">Promociones y descuentos</option>
+                </optgroup>
+                <option value="Otro">Otro</option>
+              </select>
+              <p class="field-error" id="error-servicio" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="fecha">Fecha deseada</label>
+              <input type="date" id="fecha" name="fecha">
+              <p class="field-error" id="error-fecha" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="mensaje">Mensaje adicional</label>
+            <textarea id="mensaje" name="mensaje" rows="4"></textarea>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="submit">Enviar solicitud</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

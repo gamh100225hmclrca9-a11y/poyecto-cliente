@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Diana G. Nail Studio | Manicure, uñas y diseños{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Diana G. Nail Studio: manicure, pedicure, uñas acrílicas y de gel, nail art, productos y promociones para el cuidado de tus uñas.{% endblock %}">
+  <meta name="theme-color" content="#FBF4EC">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  {% block header %}
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="{% url 'index' %}#inicio" aria-label="Diana G. Nail Studio, ir al inicio">
+        <span class="logo-name">DIANA G.</span>
+        <span class="logo-sub">NAIL STUDIO</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="{% url 'index' %}#inicio">Inicio</a></li>
+          <li><a href="{% url 'index' %}#servicios">Servicios</a></li>
+          <li><a href="{% url 'index' %}#productos">Productos</a></li>
+          <li><a href="{% url 'index' %}#ventas">Ventas</a></li>
+          <li><a href="{% url 'index' %}#promociones">Promociones</a></li>
+          <li><a href="{% url 'index' %}#contacto" class="nav-cta">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  {% endblock %}
+
+  <main id="contenido">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block footer %}
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="logo logo-footer" href="{% url 'index' %}#inicio">
+        <span class="logo-name">DIANA G.</span>
+        <span class="logo-sub">NAIL STUDIO</span>
+      </a>
+      <p class="footer-hours">Lunes a sábado, de 10:00 a. m. a 7:00 p. m.</p>
+      <ul class="footer-links">
+        <li><a href="{% url 'index' %}#servicios">Servicios</a></li>
+        <li><a href="{% url 'index' %}#productos">Productos</a></li>
+        <li><a href="{% url 'index' %}#ventas">Ventas</a></li>
+        <li><a href="{% url 'index' %}#promociones">Promociones</a></li>
+        <li><a href="{% url 'index' %}#contacto">Contacto</a></li>
+      </ul>
+      <p class="footer-copy">&copy; {% now "Y" %} Diana G. Nail Studio. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+  {% endblock %}
+
+  <script src="{% static 'js/main.js' %}" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
