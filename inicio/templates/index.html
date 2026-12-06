@@ -314,7 +314,7 @@
     <header class="section-head reveal">
       <h2>Contacto</h2>
       <span class="gold-rule" aria-hidden="true"></span>
-      <p>Escríbenos y reserva tu cita. Te responderemos lo antes posible.</p>
+      <p>Cuéntanos qué necesitas y solicita tu espacio. La confirmación final llegará por WhatsApp.</p>
     </header>
 
     <div class="contact-grid">
@@ -325,10 +325,10 @@
           <dd>Lunes a sábado, de 10:00 a. m. a 7:00 p. m.</dd>
 
           <dt>Teléfono</dt>
-          <dd>{% if telefono %}<a href="tel:{{ telefono }}">{{ telefono }}</a>{% else %}Número por agregar{% endif %}</dd>
+          <dd><a href="tel:+525628415405">56 2841 5405</a></dd>
 
           <dt>WhatsApp</dt>
-          <dd>{% if whatsapp %}<a href="https://wa.me/{{ whatsapp }}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>{% else %}Número por agregar{% endif %}</dd>
+          <dd><a href="https://wa.me/525628415405" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></dd>
 
           <dt>Ubicación</dt>
           <dd>{% if ubicacion %}{{ ubicacion }}{% else %}Dirección por agregar{% endif %}</dd>
@@ -351,13 +351,13 @@
 
           <div class="field">
             <label for="nombre">Nombre</label>
-            <input type="text" id="nombre" name="nombre" autocomplete="name" required>
+            <input type="text" id="nombre" name="nombre" autocomplete="name" placeholder="¿Cómo te llamas?" minlength="2" maxlength="80" required>
             <p class="field-error" id="error-nombre" role="alert"></p>
           </div>
 
           <div class="field">
             <label for="contacto-dato">Teléfono o correo</label>
-            <input type="text" id="contacto-dato" name="contacto" autocomplete="email" required>
+            <input type="text" id="contacto-dato" name="contacto" autocomplete="email" placeholder="Tu teléfono o correo" maxlength="120" required>
             <p class="field-error" id="error-contacto" role="alert"></p>
           </div>
 
@@ -389,9 +389,20 @@
 
             <div class="field">
               <label for="fecha">Fecha deseada</label>
-              <input type="date" id="fecha" name="fecha">
+              <input type="date" id="fecha" name="fecha" required>
               <p class="field-error" id="error-fecha" role="alert"></p>
             </div>
+          </div>
+
+          <div class="field">
+            <label for="hora">Horario preferido</label>
+            <select id="hora" name="hora" required>
+              <option value="">Selecciona un horario</option>
+              <option>10:00 a. m.</option><option>11:00 a. m.</option><option>12:00 p. m.</option>
+              <option>1:00 p. m.</option><option>2:00 p. m.</option><option>3:00 p. m.</option>
+              <option>4:00 p. m.</option><option>5:00 p. m.</option><option>6:00 p. m.</option>
+            </select>
+            <p class="field-error" id="error-hora" role="alert"></p>
           </div>
 
           <div class="field">
@@ -399,11 +410,276 @@
             <textarea id="mensaje" name="mensaje" rows="4"></textarea>
           </div>
 
-          <button class="btn btn-primary btn-block" type="submit">Enviar solicitud</button>
+          <button class="btn btn-primary btn-block" type="submit"><span>Solicitar cita por WhatsApp</span><span aria-hidden="true"> ↗</span></button>
+          <p class="form-note">Al continuar se abrirá WhatsApp con los datos de tu solicitud. Tu cita quedará confirmada cuando Diana G. te responda.</p>
         </form>
       </div>
     </div>
   </div>
 </section>
+
+
+<style>
+/* Diana G. Nail Studio — capa visual profesional */
+:root {
+  --dg-ink: #30242a;
+  --dg-muted: #786b70;
+  --dg-rose: #b85f79;
+  --dg-rose-dark: #91445d;
+  --dg-blush: #fff5f6;
+  --dg-cream: #fbf7f0;
+  --dg-gold: #c7a56a;
+  --dg-line: #eadde0;
+  --dg-shadow: 0 18px 55px rgba(65, 37, 48, .09);
+}
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { color: var(--dg-ink); }
+.container { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+.section { padding: clamp(64px, 8vw, 108px) 0; }
+.section-head { max-width: 680px; margin: 0 auto 42px; text-align: center; }
+.section-head h2 { font-family: Georgia, serif; font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -.035em; margin: 0 0 14px; }
+.section-head p { color: var(--dg-muted); line-height: 1.75; }
+.gold-rule { display: block; width: 58px; height: 2px; margin: 0 auto 17px; background: linear-gradient(90deg, transparent, var(--dg-gold), transparent); }
+.hero { position: relative; overflow: hidden; padding: clamp(65px, 9vw, 120px) 0; background: radial-gradient(circle at 85% 20%, #f5e4e8 0, transparent 32%), linear-gradient(135deg, #fffaf8, #f9eef0); }
+.hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: clamp(30px, 6vw, 80px); }
+.hero-kicker { color: var(--dg-rose-dark); font-size: .78rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+.hero h1 { max-width: 700px; margin: 14px 0 20px; font: 500 clamp(2.8rem, 6vw, 5.4rem)/1.02 Georgia, serif; letter-spacing: -.055em; }
+.hero-lead { max-width: 580px; color: var(--dg-rose-dark); font: italic 1.2rem/1.6 Georgia, serif; }
+.hero-desc { max-width: 580px; color: var(--dg-muted); line-height: 1.8; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 22px; border-radius: 999px; font-weight: 750; text-decoration: none; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(145,68,93,.18); }
+.btn-primary { color: #fff !important; background: linear-gradient(135deg, var(--dg-rose), var(--dg-rose-dark)); border: 0; }
+.btn-ghost { color: var(--dg-rose-dark); background: rgba(255,255,255,.7); border: 1px solid #dfc4cc; }
+.btn-small { min-height: 40px; padding: 9px 17px; color: var(--dg-rose-dark); border: 1px solid #dfc4cc; background: #fff; }
+.btn-block { width: 100%; }
+.hero-visual { position: relative; max-width: 520px; justify-self: center; }
+.arch-hero { overflow: hidden; border-radius: 48% 48% 20px 20px; background: #f1dfe3; box-shadow: var(--dg-shadow); }
+.arch-hero img { display: block; width: 100%; height: auto; }
+.hero-badge { position: absolute; right: -12px; bottom: 26px; display: grid; gap: 4px; padding: 17px 22px; border: 1px solid rgba(199,165,106,.55); border-radius: 15px; background: rgba(255,255,255,.94); box-shadow: var(--dg-shadow); color: var(--dg-muted); font-size: .85rem; }
+.hero-badge-title { color: var(--dg-ink); font-weight: 800; }
+.grid { display: grid; gap: 22px; }
+.grid-services { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.grid-products, .grid-sales { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.grid-promos { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.card, .promo { overflow: hidden; border: 1px solid var(--dg-line); border-radius: 20px; background: #fff; box-shadow: 0 8px 30px rgba(65,37,48,.045); transition: transform .25s, box-shadow .25s; }
+.card:hover, .promo:hover { transform: translateY(-5px); box-shadow: var(--dg-shadow); }
+.card-body { padding: 22px; }
+.card h3, .promo h3 { margin: 0 0 12px; font: 600 1.35rem Georgia, serif; }
+.card p, .promo p { color: var(--dg-muted); line-height: 1.7; }
+.card img { display: block; width: 100%; }
+.arch-card { overflow: hidden; background: var(--dg-blush); }
+.arch-card img { aspect-ratio: 4/3; object-fit: cover; transition: transform .5s; }
+.card:hover .arch-card img { transform: scale(1.04); }
+.card-product-img img, .card-sale-img img { width: 100%; aspect-ratio: 16/10; object-fit: cover; background: var(--dg-cream); }
+.list-gold { padding-left: 19px; color: var(--dg-muted); line-height: 1.9; }
+.list-gold li::marker { color: var(--dg-gold); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+.chips li { padding: 7px 11px; border-radius: 99px; background: var(--dg-blush); color: var(--dg-rose-dark); font-size: .82rem; }
+.price { color: var(--dg-rose-dark) !important; font-weight: 800; }
+.section-cream { background: var(--dg-cream); }
+.section-blush { background: var(--dg-blush); }
+.promo { padding: 28px; background: linear-gradient(145deg, #fff, #fff8f8); }
+.contact-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 24px; align-items: start; }
+.contact-info, .contact-form-card { padding: clamp(22px, 4vw, 36px); }
+.contact-info h3, .contact-form-card h3 { margin-top: 0; font: 600 1.7rem Georgia, serif; }
+.contact-info dl { margin: 0; }
+.contact-info dt { margin-top: 20px; color: var(--dg-rose-dark); font-size: .76rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+.contact-info dd { margin: 6px 0 0; color: var(--dg-muted); line-height: 1.7; overflow-wrap: anywhere; }
+.contact-info a { color: var(--dg-rose-dark); }
+.form { display: grid; gap: 17px; }
+.field { display: grid; gap: 8px; min-width: 0; }
+.field label { font-size: .9rem; font-weight: 750; }
+.field input, .field select, .field textarea { width: 100%; min-height: 48px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #e5d5da; border-radius: 12px; outline: none; background: #fff; color: var(--dg-ink); font: inherit; transition: border .2s, box-shadow .2s; }
+.field textarea { resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--dg-rose); box-shadow: 0 0 0 4px rgba(184,95,121,.12); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field-error { min-height: 0; margin: 0; color: #b42318; font-size: .82rem; }
+.field-error:not(:empty) { min-height: 1em; }
+.form-note { margin: 0; color: var(--dg-muted); font-size: .82rem; line-height: 1.6; text-align: center; }
+.messages { padding: 0; list-style: none; }
+.message { padding: 12px 15px; border-radius: 12px; background: var(--dg-blush); color: var(--dg-rose-dark); }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+.dg-modal[hidden] { display: none; }
+.dg-modal { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 18px; background: rgba(35,22,28,.58); backdrop-filter: blur(6px); }
+.dg-modal-panel { width: min(100%, 480px); padding: 30px; border: 1px solid var(--dg-line); border-radius: 24px; background: #fff; text-align: center; box-shadow: 0 25px 90px rgba(0,0,0,.2); animation: dg-pop .25s ease-out; }
+.dg-check { display: grid; place-items: center; width: 58px; height: 58px; margin: 0 auto 15px; border-radius: 50%; background: #f8e9ed; color: var(--dg-rose-dark); font-size: 1.8rem; }
+.dg-modal h3 { margin: 0 0 10px; font: 600 1.8rem Georgia,serif; }
+.dg-modal p { color: var(--dg-muted); line-height: 1.65; }
+.dg-order { display: inline-block; margin: 7px 0 18px; padding: 10px 16px; border: 1px dashed var(--dg-gold); border-radius: 10px; color: var(--dg-rose-dark); font-weight: 850; letter-spacing: .08em; }
+.dg-modal-actions { display: grid; gap: 10px; }
+.dg-close { border: 0; padding: 10px; background: transparent; color: var(--dg-muted); cursor: pointer; }
+@keyframes dg-pop { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (max-width: 850px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-visual { width: min(100%, 470px); }
+  .grid-services, .grid-products, .grid-sales { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .contact-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .container { width: min(100% - 28px, 1160px); }
+  .grid-services, .grid-products, .grid-sales, .grid-promos { grid-template-columns: 1fr; }
+  .field-row { grid-template-columns: 1fr; }
+  .hero h1 { font-size: clamp(2.6rem, 13vw, 4rem); }
+  .hero-badge { right: 8px; bottom: 12px; padding: 12px 15px; }
+  .dg-modal-panel { padding: 24px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+
+<!-- Confirmación y envío de solicitud a WhatsApp -->
+<div class="dg-modal" id="dg-confirmation" role="dialog" aria-modal="true" aria-labelledby="dg-modal-title" hidden>
+  <div class="dg-modal-panel">
+    <div class="dg-check" aria-hidden="true">✓</div>
+    <h3 id="dg-modal-title">¡Tu solicitud está lista!</h3>
+    <p>Gracias, <strong id="dg-client-name"></strong>. Generamos tu número de orden:</p>
+    <div class="dg-order" id="dg-order-number"></div>
+    <p>Continúa a WhatsApp y pulsa <strong>Enviar</strong> para mandar los datos a Diana G. Tu cita quedará confirmada cuando recibas su respuesta.</p>
+    <div class="dg-modal-actions">
+      <a class="btn btn-primary btn-block" id="dg-whatsapp-link" href="#" target="_blank" rel="noopener">Continuar a WhatsApp ↗</a>
+      <button class="dg-close" type="button" id="dg-close-modal">Volver al formulario</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const form = document.getElementById("contact-form");
+  if (!form) return;
+
+  const dateInput = document.getElementById("fecha");
+  const serviceSelect = document.getElementById("servicio");
+  const modal = document.getElementById("dg-confirmation");
+  const whatsappLink = document.getElementById("dg-whatsapp-link");
+  const closeModal = document.getElementById("dg-close-modal");
+  const phone = "525628415405";
+
+  // Evita que se pueda seleccionar una fecha anterior al día actual.
+  const today = new Date();
+  const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+    .toISOString().slice(0, 10);
+  dateInput.min = localToday;
+
+  // Los botones de servicios llevan la selección al formulario.
+  document.querySelectorAll("[data-servicio]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const wanted = link.dataset.servicio;
+      const option = [...serviceSelect.options].find((item) => item.value === wanted);
+      if (option) serviceSelect.value = wanted;
+    });
+  });
+
+  function showError(id, message) {
+    const target = document.getElementById("error-" + id);
+    if (target) target.textContent = message;
+  }
+
+  function clearErrors() {
+    ["nombre", "contacto", "servicio", "fecha", "hora"].forEach((id) => showError(id, ""));
+  }
+
+  function createOrderNumber() {
+    const stamp = new Date();
+    const datePart = [
+      stamp.getFullYear(),
+      String(stamp.getMonth() + 1).padStart(2, "0"),
+      String(stamp.getDate()).padStart(2, "0")
+    ].join("");
+    const randomPart = Math.floor(1000 + Math.random() * 9000);
+    return "DG-" + datePart + "-" + randomPart;
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    clearErrors();
+
+    const name = document.getElementById("nombre").value.trim();
+    const contact = document.getElementById("contacto-dato").value.trim();
+    const service = serviceSelect.value;
+    const date = dateInput.value;
+    const time = document.getElementById("hora").value;
+    const message = document.getElementById("mensaje").value.trim();
+
+    let valid = true;
+    if (name.length < 2) { showError("nombre", "Escribe tu nombre (mínimo 2 caracteres)."); valid = false; }
+    if (contact.length < 5) { showError("contacto", "Escribe un teléfono o correo válido."); valid = false; }
+    if (!service) { showError("servicio", "Selecciona el servicio que deseas."); valid = false; }
+    if (!date || date < localToday) { showError("fecha", "Selecciona una fecha válida a partir de hoy."); valid = false; }
+    if (!time) { showError("hora", "Selecciona el horario que prefieres."); valid = false; }
+
+    if (!valid) {
+      const firstError = form.querySelector(".field-error:not(:empty)");
+      if (firstError) firstError.closest(".field").querySelector("input, select")?.focus();
+      return;
+    }
+
+    if (!phone) {
+      alert("El número de WhatsApp del estudio todavía no está configurado. Agrega el número en la configuración que alimenta la variable 'whatsapp' de Django.");
+      return;
+    }
+
+    const order = createOrderNumber();
+    const readableDate = new Date(date + "T12:00:00").toLocaleDateString("es-MX", {
+      weekday: "long", year: "numeric", month: "long", day: "numeric"
+    });
+
+    const text = [
+      "Hola, Diana G. Quiero solicitar una cita.",
+      "",
+      "Número de orden: " + order,
+      "Nombre: " + name,
+      "Contacto: " + contact,
+      "Servicio: " + service,
+      "Fecha deseada: " + readableDate,
+      "Horario preferido: " + time,
+      message ? "Mensaje adicional: " + message : "",
+      "",
+      "Quedo pendiente de la confirmación. ¡Gracias!"
+    ].filter(Boolean).join("\n");
+
+    document.getElementById("dg-client-name").textContent = name;
+    document.getElementById("dg-order-number").textContent = order;
+    whatsappLink.href = "https://wa.me/" + phone + "?text=" + encodeURIComponent(text);
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    closeModal.focus();
+  });
+
+  function hideModal() {
+    modal.hidden = true;
+    document.body.style.overflow = "";
+  }
+  closeModal.addEventListener("click", hideModal);
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) hideModal();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !modal.hidden) hideModal();
+  });
+
+  // Aparición suave de tarjetas y secciones al entrar en pantalla.
+  const revealItems = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealItems.forEach((item) => observer.observe(item));
+  } else {
+    revealItems.forEach((item) => item.classList.add("is-visible"));
+  }
+})();
+</script>
 
 {% endblock %}
