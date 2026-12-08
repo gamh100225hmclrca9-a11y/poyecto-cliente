@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}CECyTEM | Control de calificaciones{% endblock %}
+
+{% block content %}
+<main>
+<section class="intro"><div><div class="eyebrow">Sistema de seguimiento académico</div><h1>Control de calificaciones</h1><p>Consulta de evaluaciones, promedios y situación académica del grupo.</p></div><div class="grade">REGISTROS · {{ total }}</div></section>
+
+{% if messages %}
+<div class="messages">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>
+{% endif %}
+
+<section class="profile"><div class="person"><div class="avatar">CE</div><div><h2>Concentrado general de alumnos</h2><p>Listado escolar · Calificaciones de tres parciales</p></div></div><div class="note"><b>ARCHIVO DE DATOS</b>datos/calificaciones.xlsx</div></section>
+
+<section class="metrics">
+<article class="metric"><span>Registros</span><strong id="total">{{ total }}</strong><small>Alumnos en la lista</small></article>
+<article class="metric"><span>Promedio grupal</span><strong id="groupAverage">{{ promedio_grupal|floatformat:1 }}</strong><small>Media de los promedios</small></article>
+<article class="metric"><span>Aprobados</span><strong id="approvedCount">{{ aprobados }}</strong><small>Promedio de 6.0 o más</small></article>
+<article class="metric"><span>En riesgo</span><strong id="riskCount">{{ en_riesgo }}</strong><small>Promedio menor a 6.0</small></article>
+</section>
+
+<section class="upload-panel">
+<h3>Administrar archivo de Excel</h3>
+<p>Modifica el archivo .xlsx en Excel y vuelve a subirlo aquí para actualizar la información del portal.</p>
+<form class="upload-row" action="{% url 'subir_excel' %}" method="post" enctype="multipart/form-data">
+{% csrf_token %}
+<input type="file" name="archivo_excel" accept=".xlsx" required aria-label="Seleccionar archivo Excel">
+<button class="btn" type="submit">Actualizar desde Excel</button>
+<a class="btn secondary" href="{% url 'descargar_excel' %}">Descargar Excel actual</a>
+</form>
+</section>
+
+<section class="panel">
+<div class="panel-head"><div><h3>Listado de estudiantes</h3><p>Calificaciones por parcial y promedio final</p></div><div class="controls"><input id="search" type="search" placeholder="Buscar por nombre..." aria-label="Buscar alumno"><select id="filter" aria-label="Filtrar estatus"><option value="Todos">Todos los estatus</option><option value="Aprobado">Aprobados</option><option value="En riesgo">En riesgo</option></select></div></div>
+<div class="table-scroll"><table><thead><tr><th>No.</th><th>Nombre del alumno</th><th>Grupo</th><th>1er parcial</th><th>2do parcial</th><th>3er parcial</th><th>Promedio</th><th>Estatus</th></tr></thead>
+<tbody id="rows">
+{% for alumno in alumnos %}
+<tr data-nombre="{{ alumno.nombre|lower }}" data-estatus="{{ alumno.estatus }}">
+<td>{{ alumno.numero|stringformat:"02d" }}</td><td class="name">{{ alumno.nombre }}</td><td>{{ alumno.grupo }}</td>
+<td class="score">{{ alumno.p1|floatformat:1 }}</td><td class="score">{{ alumno.p2|floatformat:1 }}</td><td class="score">{{ alumno.p3|floatformat:1 }}</td>
+<td class="average">{{ alumno.promedio|floatformat:1 }}</td><td><span class="pill {% if alumno.estatus == 'Aprobado' %}ok{% else %}risk{% endif %}">{{ alumno.estatus }}</span></td>
+</tr>
+{% empty %}
+<tr><td colspan="8">No hay alumnos en el archivo de Excel.</td></tr>
+{% endfor %}
+</tbody></table><div class="empty" id="empty">No hay alumnos que coincidan con la búsqueda.</div></div>
+<div class="foot"><span id="showing">Mostrando {{ total }} registros</span><span>Escala de evaluación: 0 a 10</span></div>
+</section>
+</main>
+
+<script>
+const filas = Array.from(document.querySelectorAll("#rows tr[data-nombre]"));
+const buscar = document.getElementById("search");
+const filtro = document.getElementById("filter");
+function filtrar(){
+  const q = buscar.value.trim().toLocaleLowerCase("es");
+  const f = filtro.value;
+  let visibles = 0;
+  filas.forEach(fila => {
+    const coincide = fila.dataset.nombre.includes(q) && (f === "Todos" || fila.dataset.estatus === f);
+    fila.style.display = coincide ? "" : "none";
+    if(coincide) visibles++;
+  });
+  document.getElementById("empty").style.display = visibles ? "none" : "block";
+  document.getElementById("showing").textContent = `Mostrando ${visibles} de ${filas.length} registros`;
+}
+buscar.addEventListener("input", filtrar);
+filtro.addEventListener("change", filtrar);
+</script>
+{% endblock %}
