@@ -175,4 +175,72 @@
       }
     });
   }
+  
+// ==================================
+// VENTANA EMERGENTE DE PRECIOS
+// ==================================
+
+const priceModal = document.getElementById("price-modal");
+const priceProduct = document.getElementById("price-product");
+const priceAmount = document.getElementById("price-amount");
+
+const priceClose = document.getElementById("price-close");
+const priceCloseText = document.getElementById("price-close-text");
+
+let previousOverflow = "";
+
+if (priceModal && priceProduct && priceAmount) {
+
+  document.querySelectorAll(".price-link").forEach((link) => {
+
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+
+      const product = link.dataset.producto;
+      const price = Number(link.dataset.precio);
+
+      priceProduct.textContent = product;
+
+      priceAmount.textContent = price.toLocaleString("es-MX", {
+        style: "currency",
+        currency: "MXN"
+      });
+
+      previousOverflow = document.body.style.overflow;
+
+      priceModal.hidden = false;
+      document.body.style.overflow = "hidden";
+
+      if (priceClose) priceClose.focus();
+    });
+
+  });
+
+  function closePriceModal() {
+    priceModal.hidden = true;
+    document.body.style.overflow = previousOverflow;
+  }
+
+  if (priceClose) {
+    priceClose.addEventListener("click", closePriceModal);
+  }
+
+  if (priceCloseText) {
+    priceCloseText.addEventListener("click", closePriceModal);
+  }
+
+  priceModal.addEventListener("click", (event) => {
+    if (event.target === priceModal) {
+      closePriceModal();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !priceModal.hidden) {
+      closePriceModal();
+    }
+  });
+
+}
+
 })();

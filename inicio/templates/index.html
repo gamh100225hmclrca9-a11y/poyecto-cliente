@@ -203,7 +203,7 @@
         <div class="card-body">
           <h3>Productos para uñas</h3>
           <p>Esmaltes, geles, bases y decoraciones para tus propios diseños.</p>
-          <a class="price-link" href="#contacto">Consultar precio</a>
+          <a href="#" class="price-link" data-precio="250" data-producto="Productos para uñas">Consultar precio</a>
           <a class="btn btn-small" href="#contacto" data-servicio="Compra de productos">Consultar</a>
         </div>
       </article>
@@ -213,7 +213,7 @@
         <div class="card-body">
           <h3>Uñas press-on</h3>
           <p>Diseños listos para poner, fáciles de usar y de quitar.</p>
-          <a class="price-link" href="#contacto">Consultar precio</a>
+          <a href="#" class="price-link" data-precio="180" data-producto="Uñas press-on">Consultar precio</a>
           <a class="btn btn-small" href="#contacto" data-servicio="Uñas press-on">Consultar</a>
         </div>
       </article>
@@ -223,7 +223,7 @@
         <div class="card-body">
           <h3>Kits de manicure</h3>
           <p>Lo esencial para una manicure completa sin salir de casa.</p>
-          <a class="price-link" href="#contacto">Consultar precio</a>
+          <a href="#" class="price-link" data-precio="350" data-producto="Kit de manicure">Consultar precio</a>
           <a class="btn btn-small" href="#contacto" data-servicio="Kit de manicure">Consultar</a>
         </div>
       </article>
@@ -233,7 +233,7 @@
         <div class="card-body">
           <h3>Kits de pedicure</h3>
           <p>Cuidado y color para tus pies, a tu propio ritmo.</p>
-          <a class="price-link" href="#contacto">Consultar precio</a>
+          <a href="#" class="price-link" data-precio="300" data-producto="Kit de pedicure">Consultar precio</a>
           <a class="btn btn-small" href="#contacto" data-servicio="Kit de pedicure">Consultar</a>
         </div>
       </article>
@@ -243,7 +243,7 @@
         <div class="card-body">
           <h3>Diseños personalizados</h3>
           <p>Cuéntanos tu idea y la convertimos en un diseño único.</p>
-          <a class="price-link" href="#contacto">Consultar precio</a>
+          <a href="#" class="price-link" data-precio="200" data-producto="Diseño personalizado">Consultar precio</a>
           <a class="btn btn-small" href="#contacto" data-servicio="Diseño personalizado">Consultar</a>
         </div>
       </article>
@@ -253,7 +253,7 @@
         <div class="card-body">
           <h3>Paquetes de servicios</h3>
           <p>Combina servicios y organiza tu cuidado en una sola visita.</p>
-          <a class="price-link" href="#contacto">Consultar precio</a>
+          <a href="#" class="price-link" data-precio="450" data-producto="Paquete de servicios">Consultar precio</a>
           <a class="btn btn-small" href="#contacto" data-servicio="Paquete de servicios">Consultar</a>
         </div>
       </article>
@@ -263,7 +263,7 @@
         <div class="card-body">
           <h3>Promociones y descuentos</h3>
           <p>Ofertas en servicios y productos durante todo el año.</p>
-          <a class="price-link" href="#contacto">Consultar precio</a>
+          <a href="#" class="price-link" data-precio="1000" data-producto="Promociones y descuentos">Consultar precio</a>
           <a class="btn btn-small" href="#promociones">Ver promociones</a>
         </div>
       </article>
@@ -530,6 +530,108 @@ body { color: var(--dg-ink); }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+/* Ventana emergente de precios */
+.price-modal[hidden] {
+  display: none;
+}
+
+.price-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(35, 22, 28, .65);
+  backdrop-filter: blur(6px);
+}
+
+.price-modal-content {
+  position: relative;
+  width: min(100%, 420px);
+  padding: 38px 28px;
+  border: 1px solid var(--dg-line);
+  border-radius: 25px;
+  background: linear-gradient(145deg, #fff, #fff5f6);
+  text-align: center;
+  box-shadow: 0 25px 90px rgba(0,0,0,.2);
+  animation: dg-pop .25s ease-out;
+}
+
+.price-close {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  border: 0;
+  background: transparent;
+  color: var(--dg-muted);
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.price-icon {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--dg-gold);
+  font-size: 38px;
+}
+
+.price-subtitle {
+  color: var(--dg-rose-dark);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+
+.price-modal-content h3 {
+  margin: 12px 0;
+  font: 600 1.8rem Georgia, serif;
+  color: var(--dg-ink);
+}
+
+.price-description {
+  color: var(--dg-muted);
+  font-size: .9rem;
+  line-height: 1.7;
+}
+
+.price-amount {
+  margin: 22px 0;
+  padding: 20px;
+  border: 1px solid rgba(199,165,106,.5);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--dg-rose-dark);
+  font: 700 2.5rem Georgia, serif;
+}
+
+.price-close-text {
+  display: block;
+  margin: 15px auto 0;
+  border: 0;
+  background: transparent;
+  color: var(--dg-muted);
+  cursor: pointer;
+  font: inherit;
+}
+
+.price-close-text:hover {
+  color: var(--dg-rose-dark);
+}
+
+.price-link {
+  display: inline-block;
+  margin: 8px 0;
+  color: var(--dg-rose-dark);
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.price-link:hover {
+  color: var(--dg-rose);
+  text-decoration: underline;
+}
 </style>
 
 <!-- Confirmación y envío de solicitud a WhatsApp -->
@@ -550,7 +652,61 @@ body { color: var(--dg-ink); }
 <script>
 (() => {
   "use strict";
+// ==================================
+// VENTANA EMERGENTE DE PRECIOS
+// ==================================
 
+const priceModal = document.getElementById("price-modal");
+const priceProduct = document.getElementById("price-product");
+const priceAmount = document.getElementById("price-amount");
+
+const priceClose = document.getElementById("price-close");
+const priceCloseText = document.getElementById("price-close-text");
+const priceContact = document.getElementById("price-contact");
+
+let previousOverflow = "";
+
+document.querySelectorAll(".price-link").forEach((link) => {
+
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+
+    const product = link.dataset.producto;
+    const price = Number(link.dataset.precio);
+
+    priceProduct.textContent = product;
+
+    priceAmount.textContent = price.toLocaleString("es-MX", {
+      style: "currency",
+      currency: "MXN"
+    });
+
+    previousOverflow = document.body.style.overflow;
+
+    priceModal.hidden = false;
+    document.body.style.overflow = "hidden";
+
+    priceClose.focus();
+  });
+
+});
+
+function closePriceModal() {
+  priceModal.hidden = true;
+  document.body.style.overflow = previousOverflow;
+}
+
+priceClose.addEventListener("click", closePriceModal);
+
+priceCloseText.addEventListener("click", closePriceModal);
+
+priceModal.addEventListener("click", (event) => {
+  if (event.target === priceModal) {
+    closePriceModal();
+  }
+});
+
+priceContact.addEventListener("click", closePriceModal);
   const form = document.getElementById("contact-form");
   if (!form) return;
 
@@ -681,5 +837,50 @@ body { color: var(--dg-ink); }
   }
 })();
 </script>
+
+<!-- VENTANA EMERGENTE DE PRECIOS -->
+<div class="price-modal" id="price-modal" hidden>
+  <div class="price-modal-content"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="price-product">
+
+    <button type="button"
+            class="price-close"
+            id="price-close"
+            aria-label="Cerrar">
+      &times;
+    </button>
+
+    <span class="price-icon">✦</span>
+
+    <span class="price-subtitle">DIANA G. NAIL STUDIO</span>
+
+    <h3 id="price-product">Producto</h3>
+
+    <p class="price-description">
+      Precio de este producto:
+    </p>
+
+    <div class="price-amount" id="price-amount">
+      $0.00
+    </div>
+
+    <a class="btn btn-primary btn-block"
+       id="price-contact"
+       href="https://wa.me/525628415405"
+       target="_blank"
+       rel="noopener">
+      Consultar por WhatsApp
+    </a>
+
+    <button type="button"
+            class="price-close-text"
+            id="price-close-text">
+      Cerrar ventana
+    </button>
+
+  </div>
+</div>
 
 {% endblock %}
