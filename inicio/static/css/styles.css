@@ -348,3 +348,17 @@ a { color: var(--rosa-profundo); }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   .js .reveal, .js .hero-text > *, .js .hero-visual { opacity: 1; transform: none; }
 }
+.price-link {
+  display: inline-block;
+  color: var(--dg-rose-dark);
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color .2s, transform .2s;
+}
+
+.price-link:hover {
+  color: var(--dg-rose);
+  text-decoration: underline;
+  transform: translateY(-2px);
+}
